@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-FRONTEND = ROOT / "frontend"
+FRONTEND = ROOT / "src" / "treat_pdf" / "frontend"
 
 # The page's button and option names each guide must use, written in bold,
 # exactly as the page shows them in that language.

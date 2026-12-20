@@ -14,6 +14,10 @@ dependencies = [
 
 [project.scripts]
 treat-pdf = "treat_pdf.cli.main:app"
+treat-pdf-app = "treat_pdf.desktop.launcher:main"
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5"]
 
 [dependency-groups]
 dev = [
@@ -22,6 +26,11 @@ dev = [
     "httpx>=0.27",
     "ruff>=0.6",
     "mypy>=1.11",
+]
+# Builds the downloadable desktop apps (docs/specs/desktop_build.md).
+build = [
+    "pyinstaller>=6",
+    "pillow>=10",
 ]
 
 [build-system]
@@ -46,3 +55,8 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.mypy]
 strict = true
 mypy_path = "src"
+
+# pywebview is the optional `desktop` extra, so it is missing from a plain `uv sync`.
+[[tool.mypy.overrides]]
+module = ["webview"]
+ignore_missing_imports = true

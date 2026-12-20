@@ -4,7 +4,7 @@ from pathlib import Path
 
 from test_i18n_files import I18nKeys
 
-FRONTEND = Path(__file__).resolve().parents[3] / "frontend"
+FRONTEND = Path(__file__).resolve().parents[3] / "src" / "treat_pdf" / "frontend"
 
 # Error keys are built from the server's error code (err_<code>_title/hint);
 # test_error_texts.py checks those separately.
