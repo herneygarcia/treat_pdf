@@ -254,11 +254,6 @@ a {
   padding: 24px;
 }
 
-.placeholder {
-  margin: 0;
-  color: var(--muted);
-}
-
 .sticker {
   position: absolute;
   top: -30px;
@@ -515,9 +510,103 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* ---------- Split window ---------- */
+.file-row-single {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.modes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.modes legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.mode input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--text);
+  border-radius: 50%; /* round: the usual sign of "choose one" */
+  background: transparent;
+  cursor: pointer;
+}
+.mode input::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: scale(0);
+}
+.mode input:checked::before {
+  transform: scale(1);
+}
+.mode input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field[hidden] {
+  display: none;
+}
+.field label {
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 2px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.field-hint.is-invalid {
+  color: var(--red);
+}
+
+.outcome {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 600;
+}
+.outcome:empty {
+  display: none;
+}
+
 @media (max-width: 480px) {
   .file-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .file-row-single {
+    grid-template-columns: minmax(0, 1fr) auto; /* name, × (size is hidden) */
   }
   .drag-handle,
   .file-size {

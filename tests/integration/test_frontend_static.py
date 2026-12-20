@@ -33,7 +33,7 @@ def test_frontend_static_files_are_served(client: TestClient, path: str) -> None
     assert client.get(path).status_code == 200
 
 
-@pytest.mark.parametrize("path", ["/js/api.js", "/js/merge.js"])
+@pytest.mark.parametrize("path", ["/js/api.js", "/js/merge.js", "/js/split.js"])
 def test_merge_screen_scripts_are_served(client: TestClient, path: str) -> None:
     """merge_screen scenario 2."""
     assert client.get(path).status_code == 200
@@ -42,6 +42,11 @@ def test_merge_screen_scripts_are_served(client: TestClient, path: str) -> None:
 def test_merge_screen_script_loaded_as_module(client: TestClient) -> None:
     """merge_screen scenario 2."""
     assert '<script type="module" src="js/merge.js"></script>' in client.get("/").text
+
+
+def test_split_screen_script_loaded_as_module(client: TestClient) -> None:
+    """split_screen scenario 1."""
+    assert '<script type="module" src="js/split.js"></script>' in client.get("/").text
 
 
 def test_frontend_mount_keeps_api_and_docs_working(client: TestClient) -> None:

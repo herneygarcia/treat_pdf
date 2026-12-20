@@ -77,7 +77,35 @@
           <div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
         </div>
         <div class="window-body" id="split-body">
-          <p class="placeholder" data-i18n="coming_soon">Coming soon.</p>
+          <button type="button" class="drop-zone" id="split-drop">
+            <b id="split-drop-title">Drop your PDF here</b>
+            <span data-i18n="split_drop_or">or click to choose it</span>
+          </button>
+          <input type="file" id="split-input" accept=".pdf,application/pdf" hidden>
+          <ul class="notices" id="split-notices" aria-live="polite"></ul>
+          <ul class="file-list" id="split-file" data-i18n-attr="aria-label:split_file_label" aria-label="PDF to split"></ul>
+
+          <fieldset class="modes" id="split-modes">
+            <legend data-i18n="split_mode_legend">How do you want to split it?</legend>
+            <label class="mode"><input type="radio" name="split-mode" value="ranges" checked> <span data-i18n="mode_ranges">Page ranges</span></label>
+            <label class="mode"><input type="radio" name="split-mode" value="single_pages"> <span data-i18n="mode_single_pages">Every page on its own</span></label>
+            <label class="mode"><input type="radio" name="split-mode" value="every_n"> <span data-i18n="mode_every_n">Every N pages</span></label>
+          </fieldset>
+
+          <div class="field" id="split-ranges-field">
+            <label for="split-ranges" data-i18n="ranges_label">Pages to keep</label>
+            <input type="text" id="split-ranges" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1-3,5" aria-describedby="split-ranges-hint">
+            <p class="field-hint" id="split-ranges-hint"></p>
+          </div>
+          <div class="field" id="split-n-field" hidden>
+            <label for="split-n" data-i18n="n_label">Pages per file (N)</label>
+            <input type="number" id="split-n" min="1" step="1" value="2" aria-describedby="split-n-hint">
+            <p class="field-hint" id="split-n-hint"></p>
+          </div>
+
+          <p class="outcome" id="split-outcome"></p>
+          <button type="button" class="btn btn-primary" id="split-run" data-i18n="split_run" disabled>Split PDF</button>
+          <div class="status" id="split-status" aria-live="polite"></div>
         </div>
       </article>
     </section>
@@ -85,5 +113,6 @@
 
   <footer class="site-footer" data-i18n="footer">Runs only on this computer. Your files are never uploaded to the internet.</footer>
   <script type="module" src="js/merge.js"></script>
+  <script type="module" src="js/split.js"></script>
 </body>
 </html>
