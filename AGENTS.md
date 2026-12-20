@@ -44,7 +44,7 @@ tests/         unit/ (per module), integration/ (API + CLI), fixtures/ (generate
 - Test: `uv run pytest --cov=treat_pdf`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
 - Types: `uv run mypy src`
-- Run API (once it exists): `uv run fastapi dev src/treat_pdf/api/app.py`
+- Run API: `uv run uvicorn treat_pdf.api.app:app --reload` (listens on 127.0.0.1:8000)
 - Refresh pip file after dependency changes: `uv export --no-hashes --format requirements-txt > requirements.txt`
 
 ## Conventions
