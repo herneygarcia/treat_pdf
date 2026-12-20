@@ -1,0 +1,44 @@
+# Specs
+
+One file per module. Each file is the contract for that module: it is approved (**APROBADO**) before any code is written.
+
+## Index (build order)
+
+| Module | Status |
+|---|---|
+| [domain](domain.md) | Implemented |
+| range_parser | Not written |
+| pdf_reader | Not written |
+| pdf_writer | Not written |
+| zip_packager | Not written |
+| merge_service | Not written |
+| split_service | Not written |
+| api | Not written |
+| cli | Not written |
+
+Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
+
+## Template for a new spec
+
+```markdown
+# Spec: <module>
+
+**Status:** Draft (waiting for APROBADO)
+
+## 1. Why and scope
+Why it is needed, its one responsibility, in scope, out of scope.
+
+## 2. Technical Spec
+Inputs, Outputs, Logic flow, Error handling, Edge cases, Data flow.
+
+## 3. Scenarios (each becomes at least one test)
+Numbered Given/When → Then lines, grouped by topic: happy path, errors, edge cases.
+
+## 4. Decisions
+Key choices, with the alternative rejected and why.
+
+## 5. Tasks (test-first)
+- [ ] Write tests for scenarios … ; confirm they fail.
+- [ ] Implement … ; confirm they pass.
+- [ ] Run pytest, ruff, mypy; report results.
+```
