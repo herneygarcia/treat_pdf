@@ -6,7 +6,7 @@ import pytest
 
 from treat_pdf.api import errors
 
-FRONTEND = Path(__file__).resolve().parents[3] / "frontend"
+FRONTEND = Path(__file__).resolve().parents[3] / "src" / "treat_pdf" / "frontend"
 BROWSER_CODES = {"network_error", "unknown"}
 
 

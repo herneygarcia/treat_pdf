@@ -32,7 +32,8 @@ src/treat_pdf/
   services/    merge_service, split_service — orchestration only, depend on adapter interfaces
   api/         FastAPI app, routes, request/response schemas — translate HTTP <-> services
   cli/         Typer commands — translate CLI <-> services
-frontend/      static UI (later phase)
+  desktop/     launcher: server on a free port + the page in a pywebview window (extra `desktop`)
+  frontend/    static web page (HTML/CSS/JS), shipped inside the package and served by the api
 tests/         unit/ (per module), integration/ (API + CLI), fixtures/ (generated PDFs)
 ```
 - Dependencies point inward: api/cli → services → (parsing, adapters) → domain.
@@ -45,6 +46,7 @@ tests/         unit/ (per module), integration/ (API + CLI), fixtures/ (generate
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
 - Types: `uv run mypy src`
 - Run API: `uv run uvicorn treat_pdf.api.app:app --reload` (listens on 127.0.0.1:8000)
+- Run desktop app: `uv sync --extra desktop && uv run treat-pdf-app`
 - Refresh pip file after dependency changes: `uv export --no-hashes --format requirements-txt > requirements.txt`
 
 ## Conventions
