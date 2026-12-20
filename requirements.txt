@@ -18,6 +18,8 @@ certifi==2026.11.20
     # via
     #   httpcore
     #   httpx
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
 click==8.5.1
     # via uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
@@ -26,6 +28,8 @@ colorama==0.4.6 ; sys_platform == 'win32'
     #   typer
 coverage==7.18.0
     # via pytest-cov
+cryptography==51.0.1
+    # via pypdf
 fastapi==0.168.3
     # via treat-pdf
 h11==0.16.0
@@ -62,6 +66,8 @@ pluggy==1.7.0
     # via
     #   pytest
     #   pytest-cov
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
 pydantic==2.14.4
     # via
     #   fastapi
