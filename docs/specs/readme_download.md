@@ -1,6 +1,6 @@
 # Spec: readme_download
 
-**Status:** APROBADO
+**Status:** Implemented
 
 ## 1. Why and scope
 
@@ -70,4 +70,4 @@ treat_pdf can now be installed as an app: a download from GitHub Releases, Homeb
 - [x] 9.1 Write the scenario 1–5 tests; confirm they fail.
 - [x] 9.2 Rewrite the README and section 1 (and the `/docs` note) of both guides; all tests pass.
 - [x] 9.3 Run pytest, ruff and mypy; I ask before committing, pushing and opening the pull request.
-- [ ] 9.4 Manual check 7 on GitHub; report.
+- [x] 9.4 Manual check 7 on GitHub; report.
