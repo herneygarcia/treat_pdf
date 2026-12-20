@@ -7,14 +7,20 @@ One file per module. Each file is the contract for that module: it is approved (
 | Module | Status |
 |---|---|
 | [domain](domain.md) | Implemented |
-| range_parser | Not written |
-| pdf_reader | Not written |
-| pdf_writer | Not written |
-| zip_packager | Not written |
-| merge_service | Not written |
-| split_service | Not written |
-| api | Not written |
-| cli | Not written |
+| [range_parser](range_parser.md) | Implemented |
+| [pdf_reader](pdf_reader.md) | Implemented |
+| [pdf_writer](pdf_writer.md) | Implemented |
+| [merge_service](merge_service.md) | Implemented |
+| [split_service](split_service.md) | Implemented |
+| [zip_packager](zip_packager.md) | Implemented |
+| [api](api.md) | Implemented |
+| [cli](cli.md) | Implemented |
+| [frontend_shell](frontend_shell.md) | Implemented |
+| [merge_screen](merge_screen.md) | Implemented |
+| [split_screen](split_screen.md) | Implemented |
+| [user_guides_web](user_guides_web.md) | Implemented |
+| [page_meta](page_meta.md) | Implemented |
+| [readme_local](readme_local.md) | Implemented |
 
 Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
 

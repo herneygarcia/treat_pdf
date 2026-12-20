@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- treat_pdf tab icon: a page with a folded corner and a blue band. -->
+  <path d="M7 2.5h12.5L26 9v20.5H7z" fill="#f7f7f7" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19.5 2.5V9H26" fill="#b9b9b9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="7" y="15" width="19" height="7" fill="#3eb0f9" stroke="#1a1a1a" stroke-width="2"/>
+</svg>

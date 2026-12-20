@@ -28,6 +28,7 @@ src/treat_pdf/
   domain/      data types (PageRange, SplitMode) and typed errors — no I/O
   parsing/     range_parser: "1-3,5" -> list[PageRange], validated against page count
   adapters/    pdf_reader, pdf_writer, zip_packager — the only code that touches pypdf / zipfile
+               (zip_packager is used only by the api, to return a split with 2+ outputs)
   services/    merge_service, split_service — orchestration only, depend on adapter interfaces
   api/         FastAPI app, routes, request/response schemas — translate HTTP <-> services
   cli/         Typer commands — translate CLI <-> services
@@ -35,6 +36,7 @@ frontend/      static UI (later phase)
 tests/         unit/ (per module), integration/ (API + CLI), fixtures/ (generated PDFs)
 ```
 - Dependencies point inward: api/cli → services → (parsing, adapters) → domain.
+- Split output rule: split_service returns named PDFs and never packs them. The api returns 1 output as a PDF and 2+ as a ZIP (via zip_packager); the cli writes each output as its own PDF in a folder.
 - Services receive adapters by constructor injection, so unit tests use fakes.
 
 ## Commands
@@ -42,7 +44,7 @@ tests/         unit/ (per module), integration/ (API + CLI), fixtures/ (generate
 - Test: `uv run pytest --cov=treat_pdf`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
 - Types: `uv run mypy src`
-- Run API (once it exists): `uv run fastapi dev src/treat_pdf/api/app.py`
+- Run API: `uv run uvicorn treat_pdf.api.app:app --reload` (listens on 127.0.0.1:8000)
 - Refresh pip file after dependency changes: `uv export --no-hashes --format requirements-txt > requirements.txt`
 
 ## Conventions
