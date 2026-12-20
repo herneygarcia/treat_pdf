@@ -6,6 +6,7 @@ from treat_pdf.services.models import InputFile
 
 MAX_FILE_BYTES = 100 * 1024 * 1024  # per uploaded file
 MAX_MERGE_FILES = 50
+# The web page repeats both limits in frontend/js/merge.js; change them together.
 
 
 class FileTooLargeError(Exception):

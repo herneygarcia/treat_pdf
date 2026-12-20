@@ -204,6 +204,7 @@ a {
 .windows {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start; /* each window as tall as its own content */
   gap: 36px;
 }
 @media (max-width: 900px) {
@@ -340,5 +341,186 @@ a {
   }
   .btn:active {
     transform: none;
+  }
+}
+
+/* ---------- Merge window ---------- */
+.drop-zone {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 28px 16px;
+  border: 2px dashed rgba(247, 247, 247, 0.4);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.drop-zone b {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 17px;
+}
+.drop-zone.is-over {
+  border-color: var(--blue);
+  background: rgba(62, 176, 249, 0.08);
+}
+/* Only with a real mouse: on touch screens :hover sticks after a tap. */
+@media (hover: hover) {
+  .drop-zone:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: rgba(62, 176, 249, 0.08);
+  }
+}
+.drop-zone:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.notices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--orange);
+  font-size: 14px;
+}
+.notices:empty {
+  display: none;
+}
+
+.file-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file-list:empty {
+  display: none;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px solid rgba(247, 247, 247, 0.25);
+  background: var(--bg);
+}
+.file-row[draggable="true"] {
+  cursor: grab;
+}
+.file-row.is-dragging {
+  opacity: 0.4;
+}
+.file-row.drop-before {
+  box-shadow: inset 0 3px 0 var(--blue);
+}
+.file-row.drop-after {
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+
+.drag-handle {
+  color: var(--muted);
+}
+.file-number {
+  color: var(--blue);
+  font-weight: 800;
+}
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-size {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.file-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+}
+.icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ---------- Results (shared with the split window) ---------- */
+.status:empty {
+  display: none;
+}
+.status-busy {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 600;
+}
+.result {
+  padding: 12px 14px;
+  border: 2px solid var(--green);
+}
+.result-success {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.result-success span {
+  overflow-wrap: anywhere;
+}
+.result-success .btn {
+  text-decoration: none;
+}
+.result-error {
+  border-color: var(--red);
+}
+.result-error b {
+  color: var(--red);
+  font-weight: 600;
+}
+.result-error p {
+  margin: 4px 0 0;
+}
+.result-detail {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .file-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .drag-handle,
+  .file-size {
+    display: none;
   }
 }

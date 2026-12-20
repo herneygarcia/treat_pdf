@@ -59,7 +59,15 @@
           <div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
         </div>
         <div class="window-body" id="merge-body">
-          <p class="placeholder" data-i18n="coming_soon">Coming soon.</p>
+          <button type="button" class="drop-zone" id="merge-drop">
+            <b data-i18n="merge_drop">Drop your PDFs here</b>
+            <span data-i18n="merge_drop_or">or click to choose them</span>
+          </button>
+          <input type="file" id="merge-input" accept=".pdf,application/pdf" multiple hidden>
+          <ul class="notices" id="merge-notices" aria-live="polite"></ul>
+          <ol class="file-list" id="merge-list"></ol>
+          <button type="button" class="btn btn-primary" id="merge-run" data-i18n="merge_run" disabled>Merge PDFs</button>
+          <div class="status" id="merge-status" aria-live="polite"></div>
         </div>
       </article>
 
@@ -76,5 +84,6 @@
   </main>
 
   <footer class="site-footer" data-i18n="footer">Runs only on this computer. Your files are never uploaded to the internet.</footer>
+  <script type="module" src="js/merge.js"></script>
 </body>
 </html>

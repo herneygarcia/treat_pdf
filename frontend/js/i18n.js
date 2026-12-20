@@ -35,6 +35,10 @@
     return current[key] ?? english[key] ?? key;
   }
 
+  function has(key) {
+    return key in current || key in english;
+  }
+
   function initialLanguage() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -66,11 +70,17 @@
   }
 
   async function setLanguage(lang, { save }) {
+    // Always load the file (English too): the merge/split screens build texts
+    // that are not in the HTML, such as error messages.
     try {
-      current = lang === "en" ? {} : await loadTexts(lang);
+      current = await loadTexts(lang);
     } catch {
-      current = {};
       lang = "en"; // keep the English page usable
+      try {
+        current = await loadTexts("en");
+      } catch {
+        current = {};
+      }
     }
     apply(lang);
     if (save) {
@@ -87,7 +97,7 @@
   });
 
   // Small API for the merge and split screens.
-  window.treatPdfI18n = { t };
+  window.treatPdfI18n = { t, has, lang: () => document.documentElement.lang };
 
   setLanguage(initialLanguage(), { save: false });
 })();
