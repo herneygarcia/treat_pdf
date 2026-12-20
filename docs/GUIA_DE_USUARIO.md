@@ -7,9 +7,21 @@ Todo se ejecuta en tu propio computador: tus archivos nunca se suben a internet.
 
 ---
 
-## 1. Iniciar la aplicación
+## 1. Instalar y abrir la aplicación
 
-**Configuración inicial (solo una vez)**
+**La aplicación (Mac y Windows)**
+
+- **Mac** (Apple Silicon): `brew install --cask herneygarcia/tap/treat-pdf`, o descarga el zip desde [Releases](https://github.com/herneygarcia/treat_pdf/releases/latest).
+- **Windows**: `scoop install herneygarcia/treat-pdf` (después de añadir el bucket), o descarga el `.exe` desde [Releases](https://github.com/herneygarcia/treat_pdf/releases/latest).
+- **La primera vez** que la abres, tu computador avisa que la aplicación aún no está firmada. En Mac: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente** (*Open Anyway*). En Windows: **Más información → Ejecutar de todas formas** (*More info → Run anyway*). Solo una vez.
+
+Todos los detalles, incluido cómo actualizarla, quitarla y qué hacer si no abre, están en la [sección Install del README](../README.md#install) (en inglés).
+
+Al abrir treat_pdf, la página aparece en su propia ventana. Al cerrar la ventana, la aplicación se cierra.
+
+**O ejecútala desde el código fuente**
+
+*Configuración inicial (solo una vez)*
 
 1. Instala **uv** siguiendo las instrucciones de <https://docs.astral.sh/uv/getting-started/installation/>.
 2. Abre una terminal en la carpeta `treat_pdf` y ejecuta:
@@ -17,7 +29,7 @@ Todo se ejecuta en tu propio computador: tus archivos nunca se suben a internet.
    uv sync
    ```
 
-**Cada vez que quieras usarla**
+*Cada vez que quieras usarla*
 
 1. En una terminal, dentro de la carpeta `treat_pdf`, ejecuta:
    ```bash
@@ -126,7 +138,7 @@ uv run treat-pdf split informe.pdf --every 5 -d carpeta_salida
 
 ## 7. Otra forma: el formulario `/docs` (opcional)
 
-La aplicación también tiene un formulario sencillo en <http://127.0.0.1:8000/docs> (en inglés). Hace lo mismo que la página, con nombres de campos técnicos:
+La aplicación también tiene un formulario sencillo en <http://127.0.0.1:8000/docs> (en inglés; solo si la ejecutas desde el código fuente: la aplicación de escritorio usa una dirección distinta cada vez). Hace lo mismo que la página, con nombres de campos técnicos:
 
 - Unir: **POST /api/merge** → **Try it out** → un campo **files** por cada PDF (**Add string item** agrega otro) → **Execute** → **Download file**.
 - Dividir: **POST /api/split** → **Try it out** → **file**, **mode** (`ranges`, `single_pages` o `every_n`) y **ranges** o **n** → **Execute** → **Download file**.

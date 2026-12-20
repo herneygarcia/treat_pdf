@@ -25,7 +25,8 @@ One file per module. Each file is the contract for that module: it is approved (
 | [desktop_build](desktop_build.md) | Implemented |
 | [homebrew_tap](homebrew_tap.md) | Implemented |
 | [windows_install](windows_install.md) | Implemented |
-| readme_download | Not written |
+| [readme_download](readme_download.md) | APROBADO |
+| page_copy_desktop | Not written |
 
 Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
 

@@ -7,9 +7,21 @@ Everything runs on your own computer: your files are never uploaded to the inter
 
 ---
 
-## 1. Start the app
+## 1. Install and open the app
 
-**One-time setup**
+**The app (Mac and Windows)**
+
+- **Mac** (Apple Silicon): `brew install --cask herneygarcia/tap/treat-pdf`, or download the zip from [Releases](https://github.com/herneygarcia/treat_pdf/releases/latest).
+- **Windows**: `scoop install herneygarcia/treat-pdf` (after adding the bucket), or download the `.exe` from [Releases](https://github.com/herneygarcia/treat_pdf/releases/latest).
+- **The first time** you open it, your computer warns that the app isn't signed yet. On a Mac: **System Settings → Privacy & Security → Open Anyway**. On Windows: **More info → Run anyway**. Only once.
+
+All the details, including updating, removing and what to do if it doesn't open, are in the README's [Install section](../README.md#install).
+
+Opening treat_pdf shows the page in its own window. Closing the window quits the app.
+
+**Or run it from the source code**
+
+*One-time setup*
 
 1. Install **uv** by following the instructions at <https://docs.astral.sh/uv/getting-started/installation/>.
 2. Open a terminal in the `treat_pdf` folder and run:
@@ -17,7 +29,7 @@ Everything runs on your own computer: your files are never uploaded to the inter
    uv sync
    ```
 
-**Every time you want to use it**
+*Every time you want to use it*
 
 1. In a terminal, in the `treat_pdf` folder, run:
    ```bash
@@ -124,7 +136,7 @@ uv run treat-pdf split report.pdf --every 5 -d output_folder
 
 ## 7. Other way: the `/docs` form (optional)
 
-The app also has a plain built-in form at <http://127.0.0.1:8000/docs>. It does the same work as the page, with technical field names:
+The app also has a plain built-in form at <http://127.0.0.1:8000/docs> (only when you run it from the source code: the desktop app uses a different address each time). It does the same work as the page, with technical field names:
 
 - Merge: **POST /api/merge** → **Try it out** → one **files** field per PDF (**Add string item** adds another) → **Execute** → **Download file**.
 - Split: **POST /api/split** → **Try it out** → **file**, **mode** (`ranges`, `single_pages` or `every_n`) and **ranges** or **n** → **Execute** → **Download file**.
