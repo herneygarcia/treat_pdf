@@ -14,7 +14,7 @@ One file per module. Each file is the contract for that module: it is approved (
 | [split_service](split_service.md) | Implemented |
 | [zip_packager](zip_packager.md) | Implemented |
 | [api](api.md) | Implemented |
-| cli | Not written |
+| [cli](cli.md) | Implemented |
 
 Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
 

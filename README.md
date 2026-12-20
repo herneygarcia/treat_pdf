@@ -16,5 +16,22 @@ uv sync                    # or: pip install -r requirements.txt
 uv run pytest              # run tests
 ```
 
+## Use from the terminal
+
+```bash
+uv run treat-pdf merge a.pdf b.pdf -o out.pdf          # default output: merged.pdf
+uv run treat-pdf split report.pdf --ranges "1-3,5" -d parts
+uv run treat-pdf split report.pdf --single-pages -d parts
+uv run treat-pdf split report.pdf --every 4 -d parts   # -d defaults to the current folder
+```
+
+Existing files are never overwritten unless you add `--force`. Exit codes: `0` success, `1` a problem with your files or ranges (message on stderr), `2` a mistake in the command itself.
+
+## Run the local web API
+
+```bash
+uv run uvicorn treat_pdf.api.app:app --reload   # http://127.0.0.1:8000/docs
+```
+
 ## How this project is built
 Spec-Driven Development: each module has one spec file in `docs/specs/`, approved before any code is written. See `AGENTS.md` for the rules and `docs/specs/README.md` for the index.
