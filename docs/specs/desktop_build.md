@@ -1,6 +1,6 @@
 # Spec: desktop_build
 
-**Status:** APROBADO
+**Status:** Implemented
 
 ## 1. Why and scope
 
@@ -116,6 +116,6 @@
 - [x] 6.2 Logging, the uvicorn changes and `--smoke-test` in the launcher; `check_version.py`. Tests pass.
 - [x] 6.3 Icon, `packaging/` files and the `build` group; local build and smoke test on this Mac (scenario 9).
 - [x] 6.4 Manual check 11; report with a screenshot.
-- [ ] 6.5 Release workflow. I ask you before pushing the branch and opening the pull request that runs it (scenario 10).
-- [ ] 6.6 I ask you before pushing tag `v0.1.0`; then checks 12–13 on the draft release.
-- [ ] 6.7 Run pytest, ruff and mypy; report.
+- [x] 6.5 Release workflow. I ask you before pushing the branch and opening the pull request that runs it (scenario 10).
+- [x] 6.6 I ask you before pushing tag `v0.1.0`; then checks 12–13 on the draft release. Results: release v0.1.0 created and published; check 12 passed on this Mac; check 13 not done (no Windows PC): Windows is covered only by the CI build and `--smoke-test`, which opens no window.
+- [x] 6.7 Run pytest, ruff and mypy; report.

@@ -9,6 +9,8 @@ Builds the downloadable desktop apps. Spec: [docs/specs/desktop_build.md](../doc
 | `icon.svg` → `icon.png` | App icon (the tab icon on an orange rounded square) |
 | `make_icon.py` | Renders `icon.svg` to `icon.png` (macOS only) |
 | `check_version.py` | Fails a release whose tag isn't `v` + the `pyproject.toml` version |
+| `make_cask.py` | Writes the Homebrew cask for a version and checksum |
+| `update_tap.py` | Points [herneygarcia/homebrew-tap](https://github.com/herneygarcia/homebrew-tap) at a published release |
 
 ## Build on this computer
 
@@ -32,3 +34,14 @@ Edit `icon.svg` (keep the rounded square at 100 px margin, radius 185), then:
 ```bash
 uv run --group build python packaging/make_icon.py
 ```
+
+## After publishing a release: update Homebrew
+
+Press **Publish** on the draft release first, then, on a Mac with `gh` logged in:
+
+```bash
+uv run python packaging/update_tap.py 0.2.0
+```
+
+It checks the cask (`brew style`, and the zip's checksum) before pushing `treat-pdf 0.2.0`
+to the tap. Spec: [docs/specs/homebrew_tap.md](../docs/specs/homebrew_tap.md).
