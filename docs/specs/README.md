@@ -20,6 +20,7 @@ One file per module. Each file is the contract for that module: it is approved (
 | [split_screen](split_screen.md) | Implemented |
 | [user_guides_web](user_guides_web.md) | Implemented |
 | [page_meta](page_meta.md) | Implemented |
+| [readme_local](readme_local.md) | Implemented |
 
 Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
 
