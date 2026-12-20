@@ -1,4 +1,5 @@
 import os
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -107,7 +108,8 @@ def read_only_dir(tmp_path: Path) -> Iterator[Path]:
     path.chmod(0o700)
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root can write anywhere")
+@pytest.mark.skipif(sys.platform == "win32", reason="chmod cannot lock a folder on Windows")
+@pytest.mark.skipif(getattr(os, "geteuid", lambda: -1)() == 0, reason="root can write anywhere")
 def test_cli_split_unwritable_dir_exits_1(report: Path, read_only_dir: Path) -> None:
     """Scenario 16."""
     code, _, stderr = split(report, "--ranges", "1", "-d", str(read_only_dir))
