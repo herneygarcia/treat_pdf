@@ -24,40 +24,45 @@ Todo se ejecuta en tu propio computador: tus archivos nunca se suben a internet.
    uv run uvicorn treat_pdf.api.app:app
    ```
    Espera hasta ver `Uvicorn running on http://127.0.0.1:8000`.
-2. Abre esta dirección en tu navegador: **<http://127.0.0.1:8000/docs>**
+2. Abre esta dirección en tu navegador: **<http://127.0.0.1:8000/>**
 3. Cuando termines, vuelve a la terminal y presiona **Ctrl + C** para detener la aplicación.
 
-> La página `/docs` es un formulario sencillo incluido en la aplicación (en inglés). Pronto habrá una página web más amigable; esta guía se actualizará cuando esté lista.
+La página tiene dos ventanas, **Unir PDF** y **Dividir un PDF**. El botón **ES / EN** arriba a la derecha cambia entre español e inglés; la página recuerda tu elección.
 
 ---
 
 ## 2. Unir PDF
 
-1. Haz clic en **POST /api/merge** para abrirlo y luego en **Try it out**.
-2. En **files**, haz clic en **Choose File** y elige el primer PDF. Haz clic en **Add string item** para agregar otro campo y elige ahí el siguiente PDF. Repite para cada archivo.
-   **El orden de los campos es el orden de las páginas en el resultado.**
-3. Haz clic en **Execute**.
-4. En **Responses**, haz clic en **Download file**. Obtendrás `merged.pdf`.
+En la ventana **Unir PDF**:
+
+1. Arrastra tus PDF al recuadro punteado, o haz clic en el recuadro para elegirlos. Puedes agregar más en cualquier momento.
+2. Ordénalos. **El orden de la lista es el orden de las páginas en el resultado.**
+   - Arrastra una fila hacia arriba o hacia abajo, o usa los botones **↑** y **↓**.
+   - **×** quita un archivo de la lista.
+3. Haz clic en el botón **Unir PDF** que está debajo de la lista.
+4. Haz clic en **Descargar**. Obtendrás `merged.pdf`.
+
+Si cambias la lista después de unir, el resultado anterior desaparece; así la descarga siempre corresponde a lo que ves.
 
 ---
 
 ## 3. Dividir un PDF
 
-1. Haz clic en **POST /api/split** y luego en **Try it out**.
-2. En **file**, elige tu PDF.
-3. En **mode**, elige **el tipo de división que quieres**. Luego llena **solo** el campo que usa ese modo:
+En la ventana **Dividir un PDF**:
 
-| Quiero… | mode | Llena | No toques |
-|---|---|---|---|
-| Sacar páginas específicas | `ranges` | **ranges**, p. ej. `3-4` o `1-3,5` | n |
-| Un archivo por cada página | `single_pages` | nada | ranges, n |
-| Cortar cada N páginas | `every_n` | **n**, p. ej. `4` | ranges |
+1. Arrastra un PDF al recuadro punteado, o haz clic en el recuadro para elegirlo. Si eliges otro PDF, reemplaza al anterior; **×** lo quita.
+2. En **¿Cómo quieres dividirlo?**, elige una opción:
 
-4. Haz clic en **Execute** y luego en **Download file**.
+| Quiero… | Opción | Luego |
+|---|---|---|
+| Sacar páginas específicas | **Rangos de páginas** | Escribe las páginas en **Páginas que quieres**, p. ej. `3-4` o `1-3,5` |
+| Un archivo por cada página | **Cada página por separado** | No hay que escribir nada |
+| Cortar cada N páginas | **Cada N páginas** | Escribe N en **Páginas por archivo (N)**, p. ej. `4` |
 
-> ⚠️ **El modo es el que decide.** Los campos que no corresponden al modo elegido se ignoran.
-> Por ejemplo, `mode = single_pages` con `ranges = 3-4` te entrega **todas las páginas** como archivos separados.
-> Si quieres las páginas 3-4, el modo debe ser `ranges`.
+3. Lee la frase en azul: te dice si recibirás **un PDF** o un **ZIP** con varios.
+4. Haz clic en **Dividir PDF** y luego en **Descargar**.
+
+Solo se muestra y se usa la casilla de la opción que elegiste, así que un valor que quedó en otra opción no cambia el resultado.
 
 ### Cómo escribir los rangos
 
@@ -70,17 +75,17 @@ Todo se ejecuta en tu propio computador: tus archivos nunca se suben a internet.
 
 ## 4. Recetas rápidas
 
-| Objetivo | mode | ranges / n |
+| Objetivo | Opción | Escribe |
 |---|---|---|
-| Sacar las páginas 3–4 en un solo PDF | `ranges` | ranges = `3-4` |
-| Páginas 3 y 4 en PDF separados | `ranges` | ranges = `3,4` |
-| Quitar la primera página de un PDF de 10 páginas | `ranges` | ranges = `2-10` |
-| Quedarte solo con la última página de un PDF de 10 páginas | `ranges` | ranges = `10` |
-| Dividir un escaneo de 120 páginas en 4 capítulos | `ranges` | ranges = `1-30,31-60,61-90,91-120` |
-| Un archivo por página | `single_pages` | — |
-| Cortar en partes de 5 páginas | `every_n` | n = `5` |
+| Sacar las páginas 3–4 en un solo PDF | Rangos de páginas | `3-4` |
+| Páginas 3 y 4 en PDF separados | Rangos de páginas | `3,4` |
+| Quitar la primera página de un PDF de 10 páginas | Rangos de páginas | `2-10` |
+| Quedarte solo con la última página de un PDF de 10 páginas | Rangos de páginas | `10` |
+| Dividir un escaneo de 120 páginas en 4 capítulos | Rangos de páginas | `1-30,31-60,61-90,91-120` |
+| Un archivo por página | Cada página por separado | — |
+| Cortar en partes de 5 páginas | Cada N páginas | `5` |
 
-> ¿No sabes cuántas páginas tiene tu PDF? Prueba `ranges = 999`: el mensaje de error te dice el número de páginas.
+> ¿No sabes cuántas páginas tiene tu PDF? Elige **Rangos de páginas**, escribe `999` y divide: el mensaje de error te dice el número de páginas.
 
 ---
 
@@ -119,32 +124,55 @@ uv run treat-pdf split informe.pdf --every 5 -d carpeta_salida
 
 ---
 
-## 7. Cuando algo sale mal
+## 7. Otra forma: el formulario `/docs` (opcional)
 
-La aplicación te dice qué salió mal. Los mensajes están en inglés. Esto es lo que significa cada uno y qué hacer:
+La aplicación también tiene un formulario sencillo en <http://127.0.0.1:8000/docs> (en inglés). Hace lo mismo que la página, con nombres de campos técnicos:
+
+- Unir: **POST /api/merge** → **Try it out** → un campo **files** por cada PDF (**Add string item** agrega otro) → **Execute** → **Download file**.
+- Dividir: **POST /api/split** → **Try it out** → **file**, **mode** (`ranges`, `single_pages` o `every_n`) y **ranges** o **n** → **Execute** → **Download file**.
+
+> ⚠️ En este formulario todos los campos están siempre visibles, pero **solo se usan los del modo elegido**. Por ejemplo, `mode = single_pages` con `ranges = 3-4` te entrega todas las páginas como archivos separados.
+
+Este formulario necesita conexión a internet para mostrar su aspecto y botones (ver sección 9).
+
+---
+
+## 8. Cuando algo sale mal
+
+En la página, un error aparece en un recuadro rojo: una explicación corta y qué hacer, con el mensaje exacto de la aplicación (en inglés) en letra pequeña debajo. Esto es lo que significa cada mensaje exacto:
 
 | Mensaje (empieza con) | Qué significa | Qué hacer |
 |---|---|---|
 | `'archivo.pdf' is not a valid or readable PDF.` | El archivo está dañado, incompleto, vacío o no es realmente un PDF. | Ábrelo en tu lector de PDF. Si abre ahí, expórtalo o usa "imprimir como PDF" de nuevo y vuelve a intentar. |
 | `'archivo.pdf' is encrypted and cannot be processed.` | El PDF necesita contraseña para abrirse. | Ábrelo con la contraseña en tu lector, guarda una copia sin contraseña y usa esa. |
 | `Page 12 is out of range: the document has 10 page(s).` | Pediste una página que no existe. | Usa números de página hasta el número indicado. |
-| `Invalid item 'x' at position 2…` | Algo en **ranges** no es una página ni un intervalo. | Usa solo números, `-` y `,`, p. ej. `1-3,5`. |
+| `Invalid item 'x' at position 2…` | Algo en las páginas que escribiste no es una página ni un intervalo. | Usa solo números, `-` y `,`, p. ej. `1-3,5`. |
 | `Empty item at position 2.` | Dos comas seguidas o una coma al final (`1,,3` o `1-3,`). | Quita la coma sobrante. |
-| `No page ranges given.` | El modo es `ranges` pero **ranges** está vacío. | Escribe las páginas que quieres. |
 | `Page range end (2) must not be before its start (4).` | Un intervalo está escrito al revés (`4-2`). | Escríbelo como `2-4`. |
-| `n is required when mode is every_n.` | El modo es `every_n` pero **n** está vacío. | Llena **n**. |
-| `Chunk size must be 1 or more, got 0.` | **n** es 0 o negativo. | Usa 1 o más. |
-| `'archivo.pdf' is larger than the 100 MB limit.` | El archivo es demasiado grande para el formulario web. | Usa la terminal (sección 6); no tiene límite de tamaño. |
-| `51 files were sent; the limit is 50.` | Demasiados archivos en una sola unión. | Únelos por grupos y luego une los resultados. |
+| `No page ranges given.` *(formulario /docs o terminal)* | No se indicaron páginas para dividir por rangos. | Escribe las páginas que quieres. En la página, **Dividir PDF** sigue desactivado hasta que lo hagas. |
+| `n is required when mode is every_n.` *(formulario /docs)* | Falta N. | Llena **n**. |
+| `Chunk size must be 1 or more, got 0.` *(formulario /docs o terminal)* | N es 0 o negativo. | Usa 1 o más. La página no deja dividir hasta que N sea válido. |
+| `'archivo.pdf' is larger than the 100 MB limit.` *(formulario /docs)* | El archivo es demasiado grande para la web. | Usa la terminal (sección 6); no tiene límite de tamaño. |
+| `51 files were sent; the limit is 50.` *(formulario /docs)* | Demasiados archivos en una sola unión. | Únelos por grupos y luego une los resultados. |
 | `… already exists (use --force to overwrite).` *(terminal)* | Ya existe un archivo resultado con ese nombre. | Elige otro nombre o carpeta, o agrega `--force`. |
 | `Something went wrong on the server.` | Un problema inesperado en la aplicación. | Repórtalo, indicando qué estabas haciendo. |
 
+La página también muestra estos mensajes propios, antes de enviar nada:
+
+| Mensaje | Qué significa | Qué hacer |
+|---|---|---|
+| `Se omitió …: solo se pueden agregar archivos PDF.` | El nombre del archivo no termina en `.pdf`. | Elige un PDF. |
+| `Se omitió …: pesa más de 100 MB.` | El archivo es demasiado grande para la página. | Usa la terminal (sección 6). |
+| `Se omitió …: puedes unir hasta 50 archivos a la vez.` | La lista de Unir ya tiene 50 archivos. | Únelos por grupos y luego une los resultados. |
+| `Se omitió …: puedes dividir un PDF a la vez.` | Arrastraste varios archivos a la ventana Dividir; se usó el primer PDF. | Divide los demás uno por uno. |
+| **No se puede conectar con la aplicación** | La aplicación no está en ejecución (se cerró o se detuvo la terminal). | Iníciala de nuevo (sección 1) y recarga la página. |
+
 ---
 
-## 8. Bueno saber
+## 9. Bueno saber
 
-- **Límites del formulario web:** 100 MB por archivo, 50 archivos por unión. La terminal no tiene límites.
+- **Límites en la página web y en `/docs`:** 100 MB por archivo, 50 archivos por unión. La terminal no tiene límites.
 - **No se conservan en los resultados:** los marcadores (el panel de índice/esquema) ni las propiedades del documento como título y autor. Las páginas, incluidos sus enlaces, sí se conservan.
 - **Protección:** un PDF que abre sin contraseña pero está protegido contra edición igual se puede unir y dividir. Los resultados **no** quedan protegidos.
 - **Privacidad:** la aplicación solo escucha en tu propio computador (`127.0.0.1`). Nadie más en la red puede acceder a ella.
-- **Internet para la página `/docs`:** el aspecto y los botones del formulario se cargan desde internet (cdn.jsdelivr.net), así que esa página necesita conexión para mostrarse. Tus PDF se procesan solo en tu computador y nunca se envían allí. ¿Sin conexión? Usa la terminal (sección 6).
+- **Internet:** la página web funciona **sin internet**: todo lo que necesita viene de tu computador. Solo el formulario `/docs` carga su aspecto y botones desde internet (cdn.jsdelivr.net), así que necesita conexión para mostrarse; tus PDF nunca se envían allí.

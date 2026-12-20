@@ -24,40 +24,45 @@ Everything runs on your own computer: your files are never uploaded to the inter
    uv run uvicorn treat_pdf.api.app:app
    ```
    Wait until you see `Uvicorn running on http://127.0.0.1:8000`.
-2. Open this address in your browser: **<http://127.0.0.1:8000/docs>**
+2. Open this address in your browser: **<http://127.0.0.1:8000/>**
 3. When you're done, go back to the terminal and press **Ctrl + C** to stop the app.
 
-> The page at `/docs` is a simple built-in form. A friendlier web page is coming; this guide will be updated when it arrives.
+The page has two windows, **Merge PDFs** and **Split a PDF**. The **ES / EN** button at the top right switches between Spanish and English; the page remembers your choice.
 
 ---
 
 ## 2. Merge PDFs
 
-1. Click **POST /api/merge** to open it, then click **Try it out**.
-2. In **files**, click **Choose File** and pick the first PDF. Click **Add string item** to add another field, and pick the next PDF there. Repeat for each file.
-   **The order of the fields is the order of the pages in the result.**
-3. Click **Execute**.
-4. Under **Responses**, click **Download file**. You get `merged.pdf`.
+In the **Merge PDFs** window:
+
+1. Drag your PDFs onto the dashed box, or click the box to choose them. You can add more at any time.
+2. Put them in order. **The order of the list is the order of the pages in the result.**
+   - Drag a row up or down, or use the **↑** and **↓** buttons.
+   - **×** removes a file from the list.
+3. Click **Merge PDFs**.
+4. Click **Download**. You get `merged.pdf`.
+
+Changing the list after merging clears the old result, so the download always matches what you see.
 
 ---
 
 ## 3. Split a PDF
 
-1. Click **POST /api/split**, then **Try it out**.
-2. In **file**, choose your PDF.
-3. In **mode**, pick **what kind of split you want**. Then fill in **only** the field that mode uses:
+In the **Split a PDF** window:
 
-| I want to… | mode | Fill in | Leave alone |
-|---|---|---|---|
-| Take out specific pages | `ranges` | **ranges**, e.g. `3-4` or `1-3,5` | n |
-| Get one file per page | `single_pages` | nothing | ranges, n |
-| Cut it every N pages | `every_n` | **n**, e.g. `4` | ranges |
+1. Drag one PDF onto the dashed box, or click the box to choose it. Choosing another PDF replaces it; **×** removes it.
+2. Under **How do you want to split it?**, pick one option:
 
-4. Click **Execute**, then **Download file**.
+| I want to… | Option | Then |
+|---|---|---|
+| Take out specific pages | **Page ranges** | Type the pages in **Pages to keep**, e.g. `3-4` or `1-3,5` |
+| Get one file per page | **Every page on its own** | Nothing to type |
+| Cut it every N pages | **Every N pages** | Type N in **Pages per file (N)**, e.g. `4` |
 
-> ⚠️ **The mode decides.** Fields that don't belong to the chosen mode are ignored.
-> For example, `mode = single_pages` with `ranges = 3-4` still gives you **every page** as a separate file.
-> If you want pages 3-4, the mode must be `ranges`.
+3. Read the blue sentence: it tells you whether you'll get **one PDF** or a **ZIP** with several.
+4. Click **Split PDF**, then **Download**.
+
+Only the box for the option you picked is shown and used, so a leftover value in another option can't change the result.
 
 ### How to write ranges
 
@@ -70,17 +75,17 @@ Everything runs on your own computer: your files are never uploaded to the inter
 
 ## 4. Quick recipes
 
-| Goal | mode | ranges / n |
+| Goal | Option | Type |
 |---|---|---|
-| Extract pages 3–4 as one PDF | `ranges` | ranges = `3-4` |
-| Pages 3 and 4 as separate PDFs | `ranges` | ranges = `3,4` |
-| Remove the first page of a 10-page PDF | `ranges` | ranges = `2-10` |
-| Keep only the last page of a 10-page PDF | `ranges` | ranges = `10` |
-| Split a 120-page scan into 4 chapters | `ranges` | ranges = `1-30,31-60,61-90,91-120` |
-| One file per page | `single_pages` | — |
-| Cut into pieces of 5 pages | `every_n` | n = `5` |
+| Extract pages 3–4 as one PDF | Page ranges | `3-4` |
+| Pages 3 and 4 as separate PDFs | Page ranges | `3,4` |
+| Remove the first page of a 10-page PDF | Page ranges | `2-10` |
+| Keep only the last page of a 10-page PDF | Page ranges | `10` |
+| Split a 120-page scan into 4 chapters | Page ranges | `1-30,31-60,61-90,91-120` |
+| One file per page | Every page on its own | — |
+| Cut into pieces of 5 pages | Every N pages | `5` |
 
-> Don't know how many pages your PDF has? Try `ranges = 999`: the error message tells you the page count.
+> Don't know how many pages your PDF has? Choose **Page ranges**, type `999` and split: the error message tells you the page count.
 
 ---
 
@@ -117,32 +122,55 @@ uv run treat-pdf split report.pdf --every 5 -d output_folder
 
 ---
 
-## 7. When something goes wrong
+## 7. Other way: the `/docs` form (optional)
 
-The app tells you what went wrong. Here is what each message means and what to do:
+The app also has a plain built-in form at <http://127.0.0.1:8000/docs>. It does the same work as the page, with technical field names:
+
+- Merge: **POST /api/merge** → **Try it out** → one **files** field per PDF (**Add string item** adds another) → **Execute** → **Download file**.
+- Split: **POST /api/split** → **Try it out** → **file**, **mode** (`ranges`, `single_pages` or `every_n`) and **ranges** or **n** → **Execute** → **Download file**.
+
+> ⚠️ In this form all fields are always visible, but **only the ones for the chosen mode are used**. For example, `mode = single_pages` with `ranges = 3-4` still gives you every page as a separate file.
+
+This form needs an internet connection to show its look and buttons (see section 9).
+
+---
+
+## 8. When something goes wrong
+
+On the page, an error appears in a red box: a short explanation and what to do, with the app's exact message in small text underneath. Here is what each exact message means:
 
 | Message (starts with) | What it means | What to do |
 |---|---|---|
 | `'file.pdf' is not a valid or readable PDF.` | The file is damaged, incomplete, empty, or not really a PDF. | Open it in your PDF viewer. If it opens there, export or "print to PDF" again and retry. |
 | `'file.pdf' is encrypted and cannot be processed.` | The PDF needs a password to open. | Open it with the password in your viewer, save a copy without a password, and use that. |
 | `Page 12 is out of range: the document has 10 page(s).` | You asked for a page that doesn't exist. | Use page numbers up to the number shown. |
-| `Invalid item 'x' at position 2…` | Something in **ranges** isn't a page or a span. | Use only numbers, `-` and `,`, e.g. `1-3,5`. |
+| `Invalid item 'x' at position 2…` | Something in the pages you typed isn't a page or a span. | Use only numbers, `-` and `,`, e.g. `1-3,5`. |
 | `Empty item at position 2.` | Two commas together, or a comma at the end (`1,,3` or `1-3,`). | Remove the extra comma. |
-| `No page ranges given.` | Mode is `ranges` but **ranges** is empty. | Type the pages you want. |
 | `Page range end (2) must not be before its start (4).` | A span is written backwards (`4-2`). | Write it as `2-4`. |
-| `n is required when mode is every_n.` | Mode is `every_n` but **n** is empty. | Fill in **n**. |
-| `Chunk size must be 1 or more, got 0.` | **n** is 0 or negative. | Use 1 or more. |
-| `'file.pdf' is larger than the 100 MB limit.` | The file is too big for the web form. | Use the terminal (section 6); it has no size limit. |
-| `51 files were sent; the limit is 50.` | Too many files in one merge. | Merge in groups, then merge the results. |
+| `No page ranges given.` *(/docs form or terminal)* | No pages were given for a ranges split. | Type the pages you want. On the page, **Split PDF** stays disabled until you do. |
+| `n is required when mode is every_n.` *(/docs form)* | N is missing. | Fill in **n**. |
+| `Chunk size must be 1 or more, got 0.` *(/docs form or terminal)* | N is 0 or negative. | Use 1 or more. The page doesn't let you split until N is valid. |
+| `'file.pdf' is larger than the 100 MB limit.` *(/docs form)* | The file is too big for the web. | Use the terminal (section 6); it has no size limit. |
+| `51 files were sent; the limit is 50.` *(/docs form)* | Too many files in one merge. | Merge in groups, then merge the results. |
 | `… already exists (use --force to overwrite).` *(terminal)* | A result file with that name is already there. | Choose another name/folder, or add `--force`. |
 | `Something went wrong on the server.` | An unexpected problem in the app. | Please report it, along with what you were doing. |
 
+The page also shows these messages of its own, before sending anything:
+
+| Message | What it means | What to do |
+|---|---|---|
+| `… was skipped: only PDF files can be added.` | The file's name doesn't end in `.pdf`. | Choose a PDF. |
+| `… was skipped: it is larger than 100 MB.` | The file is too big for the web page. | Use the terminal (section 6). |
+| `… was skipped: you can merge up to 50 files at once.` | The Merge list already has 50 files. | Merge in groups, then merge the results. |
+| `… was skipped: you can split one PDF at a time.` | You dropped several files on the Split window; the first PDF was used. | Split the others one by one. |
+| **Can't reach the app** | The app isn't running (the terminal was closed or stopped). | Start it again (section 1) and reload the page. |
+
 ---
 
-## 8. Good to know
+## 9. Good to know
 
-- **Limits in the web form:** 100 MB per file, 50 files per merge. The terminal has no limits.
+- **Limits on the web page and `/docs`:** 100 MB per file, 50 files per merge. The terminal has no limits.
 - **Not kept in the results:** bookmarks (the outline/table of contents panel) and document properties such as title and author. The pages themselves, including links on them, are kept.
 - **Protection:** a PDF that opens without a password but is protected against editing can still be merged and split. The results are **not** protected.
 - **Privacy:** the app only listens on your own computer (`127.0.0.1`). Nobody else on the network can reach it.
-- **Internet for the `/docs` page:** the form's look and buttons are loaded from the internet (cdn.jsdelivr.net), so that page needs a connection to appear. Your PDFs are still processed only on your computer and are never sent there. Offline? Use the terminal (section 6).
+- **Internet:** the web page works **without internet**: everything it needs comes from your computer. Only the `/docs` form loads its look and buttons from the internet (cdn.jsdelivr.net), so it needs a connection to appear; your PDFs are never sent there.

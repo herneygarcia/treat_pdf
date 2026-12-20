@@ -119,4 +119,4 @@ i18n.js ──languagechange──▶ split.js re-renders
 - [x] 5.2 Implement `js/split.js`, the split markup in `index.html`, the texts (removing `coming_soon`), and the CSS; confirm the Python tests pass.
 - [x] 5.3 Run the server and do browser checks 3–18 with real PDFs; share screenshots in both languages (options, a ZIP result, an error, phone width).
 - [x] 5.4 Run `uv run pytest --cov=treat_pdf`, `uv run ruff check . && uv run ruff format --check .`, `uv run mypy src`; report results to the user.
-- [ ] 5.5 (Follow-up, after the screen was committed) Update `docs/USER_GUIDE.md` and `docs/GUIA_DE_USUARIO.md` with a section on using the web page (both windows).
+- [x] 5.5 (Follow-up, done in user_guides_web) Update `docs/USER_GUIDE.md` and `docs/GUIA_DE_USUARIO.md` with a section on using the web page (both windows).

@@ -32,7 +32,7 @@ Existing files are never overwritten unless you add `--force`. Exit codes: `0` s
 ## Run the local web API
 
 ```bash
-uv run uvicorn treat_pdf.api.app:app --reload   # http://127.0.0.1:8000/docs
+uv run uvicorn treat_pdf.api.app:app --reload   # web page: http://127.0.0.1:8000/  ·  API form: /docs
 ```
 
 ## How this project is built
