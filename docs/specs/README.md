@@ -12,7 +12,7 @@ One file per module. Each file is the contract for that module: it is approved (
 | [pdf_writer](pdf_writer.md) | Implemented |
 | [merge_service](merge_service.md) | Implemented |
 | [split_service](split_service.md) | Implemented |
-| zip_packager | Not written |
+| [zip_packager](zip_packager.md) | Implemented |
 | api | Not written |
 | cli | Not written |
 
