@@ -18,6 +18,7 @@ One file per module. Each file is the contract for that module: it is approved (
 | [frontend_shell](frontend_shell.md) | Implemented |
 | [merge_screen](merge_screen.md) | Implemented |
 | [split_screen](split_screen.md) | Implemented |
+| [page_meta](page_meta.md) | Implemented |
 
 Status values: **Not written → Draft → APROBADO → Implemented** (Implemented means the tests pass and the user reviewed the results).
 

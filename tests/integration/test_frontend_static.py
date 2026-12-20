@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -47,6 +48,22 @@ def test_merge_screen_script_loaded_as_module(client: TestClient) -> None:
 def test_split_screen_script_loaded_as_module(client: TestClient) -> None:
     """split_screen scenario 1."""
     assert '<script type="module" src="js/split.js"></script>' in client.get("/").text
+
+
+def test_page_meta_favicon_is_served_as_svg(client: TestClient) -> None:
+    """page_meta scenario 1."""
+    response = client.get("/favicon.svg")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/svg+xml")
+
+
+def test_page_meta_head_links_icon_and_has_description(client: TestClient) -> None:
+    """page_meta scenario 2."""
+    html = client.get("/").text
+    assert '<link rel="icon" href="favicon.svg" type="image/svg+xml">' in html
+    match = re.search(r'<meta name="description" content="([^"]*)">', html)
+    assert match is not None
+    assert match.group(1).strip()
 
 
 def test_frontend_mount_keeps_api_and_docs_working(client: TestClient) -> None:
