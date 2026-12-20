@@ -2,6 +2,8 @@
 
 Local tool to merge and split PDF files, with a web UI that runs on your machine.
 
+**Using the app?** Read the [User Guide](docs/USER_GUIDE.md) · [Guía de usuario (español)](docs/GUIA_DE_USUARIO.md).
+
 > Status: specification phase. Features are added one at a time, each after its spec is approved.
 
 ## Planned features
