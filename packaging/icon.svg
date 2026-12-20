@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- treat_pdf app icon: the tab icon (src/treat_pdf/frontend/favicon.svg) on the page's orange
+       rounded square, on the macOS icon grid (824 px square, 100 px margin). -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#ffa61e"/>
+  <g transform="translate(182 192) scale(20)">
+    <path d="M7 2.5h12.5L26 9v20.5H7z" fill="#f7f7f7" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M19.5 2.5V9H26" fill="#b9b9b9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="7" y="15" width="19" height="7" fill="#3eb0f9" stroke="#1a1a1a" stroke-width="2"/>
+  </g>
+</svg>
