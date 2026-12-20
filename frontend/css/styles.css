@@ -1,0 +1,344 @@
+/* treat_pdf — dark, square, hard-shadow style. Fonts are local (no CDN). */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #1a1a1a;
+  --surface: #222222;
+  --text: #f7f7f7;
+  --muted: #b9b9b9;
+  --green: #00aa47;
+  --blue: #3eb0f9;
+  --orange: #ffa61e;
+  --red: #ff5c5c;
+  --grid-line: rgba(247, 247, 247, 0.06);
+  --font: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --border: 2px solid var(--text);
+  --shadow-sm: 3px 3px 0 var(--text);
+  --shadow-md: 4px 4px 0 var(--text);
+  --shadow-lg: 6px 6px 0 var(--text);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Decorative sparkles ---------- */
+.sparkle {
+  position: absolute;
+  color: rgba(247, 247, 247, 0.45);
+  font-size: 22px;
+  pointer-events: none;
+  user-select: none;
+}
+.sparkle-1 { top: 90px; left: 40%; }
+.sparkle-2 { top: 160px; right: 12%; }
+.sparkle-3 { top: 520px; left: 3%; }
+.sparkle-4 { top: 780px; right: 4%; }
+.sparkle-5 { top: 330px; left: 55%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 32px;
+}
+
+.wordmark {
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.wordmark sup {
+  margin-left: 2px;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: var(--orange);
+}
+
+.lang-toggle {
+  display: flex;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.lang-toggle button {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lang-toggle button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- Hero ---------- */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.hero-title {
+  max-width: 14ch;
+  margin: 24px 0 18px;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+.hero-title .key-word {
+  color: var(--blue);
+}
+
+.hero-lead {
+  max-width: 46ch;
+  margin: 0 0 22px;
+  font-size: 20px;
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 44px;
+  padding: 0;
+  list-style: none;
+}
+.points li {
+  display: flex;
+  gap: 10px;
+}
+.points b {
+  display: block;
+  font-weight: 600;
+}
+.point-icon {
+  color: var(--blue);
+  font-weight: 800;
+}
+.point-sub {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.noscript {
+  border: 2px solid var(--orange);
+  padding: 10px 14px;
+}
+
+/* ---------- Windows ---------- */
+.windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+@media (max-width: 900px) {
+  .windows {
+    grid-template-columns: 1fr;
+  }
+}
+
+.window {
+  position: relative;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  scroll-margin-top: 24px;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--bg);
+}
+.window-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+}
+.window-controls {
+  display: flex;
+  gap: 6px;
+}
+.window-controls span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--bg);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.window-body {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sticker {
+  position: absolute;
+  top: -30px;
+  right: 90px;
+  max-width: 8.5em;
+  padding: 8px 14px;
+  border: 2px solid var(--bg);
+  background: var(--orange);
+  box-shadow: 3px 3px 0 var(--bg);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(12deg);
+}
+
+/* ---------- Buttons (used by the merge and split screens) ---------- */
+.btn {
+  justify-self: start;
+  padding: 12px 28px;
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--text);
+}
+.btn-primary {
+  background: var(--green);
+}
+.btn-secondary {
+  background: var(--orange);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 28px 16px 40px;
+  border-top: 1px solid var(--grid-line);
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 480px) {
+  .site-header,
+  .content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .btn {
+    justify-self: stretch;
+  }
+  .sticker {
+    right: 100px;
+  }
+  /* Too little room: these would land on top of text. */
+  .sparkle-1,
+  .sparkle-3,
+  .sparkle-5 {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}

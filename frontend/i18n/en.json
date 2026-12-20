@@ -1,0 +1,20 @@
+{
+  "nav_label": "Main",
+  "nav_merge": "Merge",
+  "nav_split": "Split",
+  "lang_label": "Language",
+  "hero_title_a": "Merge and split your PDFs",
+  "hero_title_b": "on your computer",
+  "hero_lead": "Choose your files, pick what you need, and download the result.",
+  "point_private": "Private",
+  "point_private_sub": "Your files never leave this computer.",
+  "point_install": "Nothing to install",
+  "point_install_sub": "It works right here in your browser.",
+  "point_free": "Free",
+  "point_free_sub": "No accounts, no usage limits.",
+  "sticker": "Hello, PDF!",
+  "merge_title": "Merge PDFs",
+  "split_title": "Split a PDF",
+  "coming_soon": "Coming soon.",
+  "footer": "Runs only on this computer. Your files are never uploaded to the internet."
+}

@@ -1,0 +1,48 @@
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from fixtures.pdfs import make_pdf
+
+from treat_pdf.api.app import create_app
+
+
+def test_frontend_root_serves_page_with_both_windows(client: TestClient) -> None:
+    """Scenario 1."""
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert 'id="merge"' in response.text
+    assert 'id="split"' in response.text
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/css/styles.css",
+        "/js/i18n.js",
+        "/i18n/en.json",
+        "/i18n/es.json",
+        "/fonts/Poppins-Regular.woff2",
+        "/fonts/Poppins-SemiBold.woff2",
+        "/fonts/Poppins-ExtraBold.woff2",
+    ],
+)
+def test_frontend_static_files_are_served(client: TestClient, path: str) -> None:
+    """Scenario 2."""
+    assert client.get(path).status_code == 200
+
+
+def test_frontend_mount_keeps_api_and_docs_working(client: TestClient) -> None:
+    """Scenario 3."""
+    files = [("files", ("a.pdf", make_pdf(1), "application/pdf"))]
+    assert client.post("/api/merge", files=files).status_code == 200
+    assert client.get("/docs").status_code == 200
+
+
+def test_frontend_missing_folder_api_still_works(tmp_path: Path) -> None:
+    """Scenario 4."""
+    client = TestClient(create_app(frontend_dir=tmp_path / "missing"))
+    files = [("files", ("a.pdf", make_pdf(1), "application/pdf"))]
+    assert client.post("/api/merge", files=files).status_code == 200
+    assert client.get("/").status_code == 404
