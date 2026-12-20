@@ -7,7 +7,7 @@ One file per module. Each file is the contract for that module: it is approved (
 | Module | Status |
 |---|---|
 | [domain](domain.md) | Implemented |
-| range_parser | Not written |
+| [range_parser](range_parser.md) | Implemented |
 | pdf_reader | Not written |
 | pdf_writer | Not written |
 | zip_packager | Not written |
