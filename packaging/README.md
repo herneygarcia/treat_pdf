@@ -11,6 +11,9 @@ Builds the downloadable desktop apps. Spec: [docs/specs/desktop_build.md](../doc
 | `check_version.py` | Fails a release whose tag isn't `v` + the `pyproject.toml` version |
 | `make_cask.py` | Writes the Homebrew cask for a version and checksum |
 | `update_tap.py` | Points [herneygarcia/homebrew-tap](https://github.com/herneygarcia/homebrew-tap) at a published release |
+| `make_scoop_manifest.py` | Writes the Scoop manifest for a version and checksum |
+| `update_bucket.py` | Points [herneygarcia/scoop-bucket](https://github.com/herneygarcia/scoop-bucket) at a published release |
+| `releases.py` | Shared by both update scripts: reads the release, checks the download, commits and pushes |
 
 ## Build on this computer
 
@@ -35,13 +38,16 @@ Edit `icon.svg` (keep the rounded square at 100 px margin, radius 185), then:
 uv run --group build python packaging/make_icon.py
 ```
 
-## After publishing a release: update Homebrew
+## After publishing a release: update Homebrew and Scoop
 
 Press **Publish** on the draft release first, then, on a Mac with `gh` logged in:
 
 ```bash
-uv run python packaging/update_tap.py 0.2.0
+uv run python packaging/update_tap.py 0.2.0      # Homebrew (macOS)
+uv run python packaging/update_bucket.py 0.2.0   # Scoop (Windows)
 ```
 
-It checks the cask (`brew style`, and the zip's checksum) before pushing `treat-pdf 0.2.0`
-to the tap. Spec: [docs/specs/homebrew_tap.md](../docs/specs/homebrew_tap.md).
+Each checks the new file before pushing it (the download's checksum; for Homebrew also
+`brew style`). The bucket then runs its Windows install test: watch it at
+<https://github.com/herneygarcia/scoop-bucket/actions>.
+Specs: [homebrew_tap](../docs/specs/homebrew_tap.md), [windows_install](../docs/specs/windows_install.md).
