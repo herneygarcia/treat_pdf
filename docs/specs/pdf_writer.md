@@ -58,7 +58,7 @@ Merge and split both end the same way: take some pages from one or more opened P
 pdf_reader ──PdfDocument──┐
 range_parser/services ──PageRange──┴─▶ PageSelection[] ──▶ PypdfWriter.write ──bytes──▶ services
                                                                  │                    ├─▶ api/cli (merge result)
-                                                                 │                    └─▶ zip_packager (split results)
+                                                                 │                    └─▶ split results (api zips them if 2+)
                                       NoInputFiles / PageOutOfRange / InvalidPdf ──▶ api (4xx) / cli
 ```
 

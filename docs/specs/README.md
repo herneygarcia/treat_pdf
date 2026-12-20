@@ -10,9 +10,9 @@ One file per module. Each file is the contract for that module: it is approved (
 | [range_parser](range_parser.md) | Implemented |
 | [pdf_reader](pdf_reader.md) | Implemented |
 | [pdf_writer](pdf_writer.md) | Implemented |
-| zip_packager | Not written |
 | merge_service | Not written |
 | split_service | Not written |
+| zip_packager | Not written |
 | api | Not written |
 | cli | Not written |
 
